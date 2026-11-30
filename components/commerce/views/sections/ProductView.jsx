@@ -32,7 +32,7 @@ export default function ProductView({
               <h2>{product.line}</h2>
               <p>{product.spec}</p>
               <div className="store-price">
-                <strong>Pricing on request</strong>
+                <strong>$199.0</strong>
                 <p>
                   Configuration, current availability and price are confirmed by
                   our team before purchase.
