@@ -13,7 +13,11 @@ function playChime(context) {
   master.gain.setValueAtTime(0.16, now);
   master.connect(context.destination);
   const duration = 1.8;
-  const buffer = context.createBuffer(1, Math.ceil(context.sampleRate * duration), context.sampleRate);
+  const buffer = context.createBuffer(
+    1,
+    Math.ceil(context.sampleRate * duration),
+    context.sampleRate,
+  );
   const samples = buffer.getChannelData(0);
   for (let i = 0; i < samples.length; i++) samples[i] = Math.random() * 2 - 1;
   const air = context.createBufferSource();
@@ -27,9 +31,16 @@ function playChime(context) {
   envelope.gain.setValueAtTime(0, now);
   envelope.gain.linearRampToValueAtTime(0.1, now + 0.55);
   envelope.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-  air.connect(filter); filter.connect(envelope); envelope.connect(master);
-  air.start(now); air.stop(now + duration);
-  air.onended = () => { air.disconnect(); filter.disconnect(); envelope.disconnect(); };
+  air.connect(filter);
+  filter.connect(envelope);
+  envelope.connect(master);
+  air.start(now);
+  air.stop(now + duration);
+  air.onended = () => {
+    air.disconnect();
+    filter.disconnect();
+    envelope.disconnect();
+  };
   [110, 220, 330].forEach((frequency, index) => {
     const oscillator = context.createOscillator();
     const tone = context.createGain();
@@ -40,9 +51,14 @@ function playChime(context) {
     tone.gain.setValueAtTime(0, start);
     tone.gain.linearRampToValueAtTime(0.2 / (index + 1), start + 0.25);
     tone.gain.exponentialRampToValueAtTime(0.0001, start + 2);
-    oscillator.connect(tone); tone.connect(master);
-    oscillator.start(start); oscillator.stop(start + 2.1);
-    oscillator.onended = () => { oscillator.disconnect(); tone.disconnect(); };
+    oscillator.connect(tone);
+    tone.connect(master);
+    oscillator.start(start);
+    oscillator.stop(start + 2.1);
+    oscillator.onended = () => {
+      oscillator.disconnect();
+      tone.disconnect();
+    };
   });
   return master;
 }
@@ -53,13 +69,29 @@ export default function LoomicSound() {
 
   useEffect(() => {
     const AudioContext = window.AudioContext || window.webkitAudioContext;
-    if (!AudioContext) { setMode('unsupported'); return; }
-    let alive = true, context, master, played = false, enabled = true;
-    try { enabled = localStorage.getItem(preferenceKey) !== 'off'; } catch {}
+    if (!AudioContext) {
+      setMode('unsupported');
+      return;
+    }
+    let alive = true,
+      context,
+      master,
+      played = false,
+      enabled = true;
+    try {
+      enabled = localStorage.getItem(preferenceKey) !== 'off';
+    } catch {}
     if (!enabled) setMode('off');
 
     const play = async () => {
-      if (!alive || !enabled || played || document.hidden || document.documentElement.classList.contains('site-is-loading')) return;
+      if (
+        !alive ||
+        !enabled ||
+        played ||
+        document.hidden ||
+        document.documentElement.classList.contains('site-is-loading')
+      )
+        return;
       try {
         context ??= new AudioContext();
         if (context.state !== 'running') await context.resume();
@@ -68,7 +100,9 @@ export default function LoomicSound() {
         played = true;
         master = playChime(context);
         setMode('on');
-      } catch { if (alive && enabled) setMode('ready'); }
+      } catch {
+        if (alive && enabled) setMode('ready');
+      }
     };
     const toggle = () => {
       if (enabled && played) {
@@ -83,11 +117,15 @@ export default function LoomicSound() {
         played = false;
         void play();
       }
-      try { localStorage.setItem(preferenceKey, enabled ? 'on' : 'off'); } catch {}
+      try {
+        localStorage.setItem(preferenceKey, enabled ? 'on' : 'off');
+      } catch {}
     };
     player.current = { toggle };
     // Start with the hero reveal; blocked autoplay retries on a real gesture.
-    const observer = new MutationObserver(() => { void play(); });
+    const observer = new MutationObserver(() => {
+      void play();
+    });
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
     window.addEventListener('pointerdown', play);
     window.addEventListener('keydown', play);
@@ -106,9 +144,16 @@ export default function LoomicSound() {
   if (mode === 'unsupported') return null;
   const active = mode === 'on';
   return (
-    <button className="lm-sound-control" type="button" onPointerDown={event => event.stopPropagation()} onKeyDown={event => event.stopPropagation()} onClick={() => player.current?.toggle()}
-      aria-pressed={active} aria-label={active ? 'Turn opening sound off' : 'Play opening sound'}
-      title="Loomic opening sound">
+    <button
+      className="lm-sound-control"
+      type="button"
+      onPointerDown={(event) => event.stopPropagation()}
+      onKeyDown={(event) => event.stopPropagation()}
+      onClick={() => player.current?.toggle()}
+      aria-pressed={active}
+      aria-label={active ? 'Turn opening sound off' : 'Play opening sound'}
+      title="Loomic opening sound"
+    >
       {active ? <Volume2 size={15} /> : <VolumeX size={15} />}
       <span>{active ? 'Sound on' : mode === 'off' ? 'Sound off' : 'Enable sound'}</span>
     </button>

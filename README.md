@@ -1,28 +1,89 @@
 # Abstergo Technology
 
-Next.js App Router source for the Abstergo website, including the workstation builder, Loomic, Abstergo Xperience, and the product catalog.
+Readable JavaScript source for the current Abstergo website. The page structure,
+styles, images, text, animations, product filters, pagination, and interactions
+are preserved. This export includes both product collections, sample USD prices,
+blog pages, the workstation builder, and the full-animation preference control.
+Buy now opens Contact. Cart and checkout URLs redirect to Contact.
 
-This version includes the eight-category workstation builder and the updated video showcases on both pages.
+## Start locally
 
-## Run locally
-
-Use Node.js 24 and pnpm 11.25.0.
+Use **Node.js 24.x** and npm. Run commands from this folder, alongside package.json:
 
 ```sh
-corepack pnpm install --frozen-lockfile
-corepack pnpm dev
+npm ci
+npm run dev
 ```
 
-Open http://localhost:3000. For a production check, run `corepack pnpm build`, then `corepack pnpm start`.
+Open http://localhost:3000. To check the production version:
 
-## Deploy from GitHub to Vercel
+```sh
+npm run build
+npm start
+```
 
-1. Extract the ZIP. Use the extracted folder as a clean project root. If updating an existing repository, replace obsolete project files before committing. Commit the extracted files, including `.gitignore` and `.nvmrc`, to the root of your GitHub repository. Keep `package.json` and `vercel.json` in the same directory.
-2. Import that GitHub repository in Vercel. Use the **Next.js** framework preset and **Node.js 24.x**. If you put the source in a subfolder, set Vercel’s Root Directory to that folder.
-3. Deploy. The checked-in `vercel.json` pins the install command and selects the standard Next.js build. Clear conflicting install, build, or output directory overrides on an existing Vercel project.
+## Deploy through GitHub and Vercel
 
-No environment variables are required to build or run the website. The workstation builder generates a shareable quote request in the browser.
+1. Extract the archive and put this folder's contents in your GitHub repository.
+   Include package-lock.json, vercel.json, and the dotfiles. Do not upload
+   node_modules or .next.
+2. Import the repository into Vercel. Select the Next.js framework preset and
+   Node.js 24.x. Set the Root Directory to the folder containing package.json.
+3. Use the checked-in Vercel settings: install with `npm ci --include=dev` and
+   build with `npm run build`. Leave Output Directory at its default.
+4. Deploy. The public website does not require environment variables to build.
 
-## Loomic reviews
+If updating an older repository, replace its source with this clean folder;
+keep its Git history and any deployment secrets outside the source files.
 
-The hosted review service uses Cloudflare D1 and R2 with ChatGPT sign-in. On this Vercel export, review endpoints return an unavailable response and product pages display that status. To enable reviews, connect a verified identity provider and persistent review and media storage. Existing review data and uploaded media are separate from this source package.
+## Where to edit
+
+| Location                                     | Purpose                                                    |
+| -------------------------------------------- | ---------------------------------------------------------- |
+| app/page.jsx                                 | Homepage and its animation setup                           |
+| app/build-your-workstation/                  | Workstation hero and interactive PC builder                |
+| app/xperience/                               | Abstergo Xperience page                                    |
+| app/blog/                                    | Blog index and individual article routes                   |
+| components/SiteHeader.jsx                    | Shared navigation                                          |
+| components/ProductsExperience.jsx            | Abstergo/Loomic tabs, filtering, pagination, product cards |
+| components/Commerce.jsx                      | Laptop detail pages and related products                   |
+| components/brand/LoomicProductExperience.jsx | Loomic product detail pages                                |
+| components/brand/                            | Shared branded pages and sections                          |
+| lib/products.js                              | Abstergo product records and sample prices                 |
+| lib/content/loomic-products.js               | Loomic product records and sample prices                   |
+| lib/content/insights.js                      | Blog article content                                       |
+| lib/pricing.js                               | Shared USD price formatting                                |
+| lib/motion/                                  | Motion preferences and loading logic                       |
+| public/                                      | Original images, fonts, and videos                         |
+| tests/                                       | Existing review-policy and animation regression checks     |
+
+Prices are stable sample values from $499 to $4,999. Each record has numeric
+`price` and `currency` fields; cards and detail pages use that same record.
+Replace these records with your backend's product data when integrating the
+admin panel. No product administration backend is supplied by this export.
+
+## Formatting and checks
+
+```sh
+npm run format
+npm run format:check
+npm test
+npm run build
+```
+
+Formatting uses Prettier, two-space indentation, readable JSX, and expanded CSS.
+CSS rule order is retained because it affects the current appearance. The
+framework uses its normal optimized production build; the source is unminified.
+Only runtime files reachable from the application's routes are included.
+Unused component copies and hosting-specific scaffolding have been omitted.
+
+## Existing backend boundaries
+
+The workstation quote flow and inquiry preparation retain their current behavior.
+They do not submit payments. Buy now sends visitors to Contact.
+
+Product reviews now work across Abstergo and Loomic. The download includes a
+labeled browser-only demo for previewing the section. Shared customer reviews,
+email sign-in, approval, purchase verification and private media use Supabase.
+See [REVIEW-SETUP.md](REVIEW-SETUP.md) for setup, product keys, and migration of
+existing feedback. Real reviews and media are stored outside this source ZIP.

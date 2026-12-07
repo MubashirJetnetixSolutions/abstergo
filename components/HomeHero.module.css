@@ -1,8 +1,48 @@
-.stage.stage{background:#fafafa;isolation:isolate}
-.background{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;background:radial-gradient(ellipse at 50% 80%,#e9511809,transparent 50%),linear-gradient(180deg,#fff 0%,#fafafa 62%,#f0f1f2 100%)}
-.horizon{position:absolute;left:12%;right:12%;bottom:8%;height:1px;background:linear-gradient(90deg,transparent,#1616160c,transparent)}
-.stage :global(.cinema-laptop){left:50%;right:auto;transform:translateX(-50%);transform-origin:center}
-@media(min-width:700px) and (max-width:1100px){.stage :global(.cinema-laptop){width:86%;max-width:900px;height:52%;top:45%}.stage :global(.laptop-open){transform-origin:50% 50%}}
+.stage.stage {
+  background: #fafafa;
+  isolation: isolate;
+}
+.background {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse at 50% 80%, #e9511809, transparent 50%),
+    linear-gradient(180deg, #fff 0%, #fafafa 62%, #f0f1f2 100%);
+}
+.horizon {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: 8%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #1616160c, transparent);
+}
+.stage :global(.cinema-laptop) {
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  transform-origin: center;
+}
+@media (min-width: 700px) and (max-width: 1100px) {
+  .stage :global(.cinema-laptop) {
+    width: 86%;
+    max-width: 900px;
+    height: 52%;
+    top: 45%;
+  }
+  .stage :global(.laptop-open) {
+    transform-origin: 50% 50%;
+  }
+}
 
-.visionVisual.visionVisual{mix-blend-mode:multiply;filter:none}
-.visionVisual.visionVisual img{filter:none;object-fit:contain}
+.visionVisual.visionVisual {
+  mix-blend-mode: multiply;
+  filter: none;
+}
+.visionVisual.visionVisual img {
+  filter: none;
+  object-fit: contain;
+}

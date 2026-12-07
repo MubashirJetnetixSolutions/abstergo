@@ -1,0 +1,21 @@
+Abstergo product-review update
+
+npm run build (Next.js production / Turbopack): passed, 56 generated pages.
+npm test: 22 passed, 0 failed.
+npm run format:check: passed.
+Dependencies are unchanged from the previous clean export, whose fresh npm ci passed.
+
+Reviews are present on both Abstergo and Loomic detail pages.
+Includes ratings, average and distribution, rating filters, sorting, pagination,
+forms, writer edits, owner approval, purchase verification and private media.
+Without backend configuration, explicitly labeled sample feedback and a browser-local
+demo form appear. They are not real or shared customer reviews.
+With Supabase configured, only live database feedback appears.
+
+Real Supabase credentials were not available for end-to-end service verification.
+Backend HTTP contracts and visibility rules were tested with mocked responses.
+Browser QA was unavailable: the managed launcher supplied a flag unsupported by Next.js.
+See REVIEW-SETUP.md for deployment configuration and review migration.
+
+The rest of the site's appearance, source formatting, assets, and Buy now flow are preserved.
+This downloadable update has not changed the hosted website.

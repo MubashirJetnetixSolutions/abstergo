@@ -1,0 +1,102 @@
+.motion-preference {
+  position: fixed;
+  left: 18px;
+  bottom: 18px;
+  z-index: 180;
+  color: #302b26;
+  font-family: Arial, Helvetica, sans-serif;
+}
+.motion-preference button {
+  font: inherit;
+  cursor: pointer;
+}
+.motion-preference-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid #dcd4ca;
+  border-radius: 30px;
+  background: #fffffff0;
+  color: #5f554a;
+  font-size: 11px !important;
+  box-shadow: 0 3px 16px #00000008;
+}
+.motion-preference-toggle:hover {
+  background: #f3eee7;
+}
+.motion-preference-panel {
+  width: 285px;
+  max-width: calc(100vw - 36px);
+  background: #fff;
+  border: 1px solid #ded5ca;
+  padding: 19px;
+  border-radius: 13px;
+  box-shadow: 0 15px 50px #20170d22;
+  margin-bottom: 10px;
+}
+.motion-preference-panel > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.motion-preference-panel strong {
+  font-size: 15px;
+}
+.motion-preference-panel > div > button {
+  display: grid;
+  place-items: center;
+  background: none;
+  border: 0;
+  padding: 4px;
+  color: #74685c;
+}
+.motion-preference-panel p {
+  font-size: 13px;
+  line-height: 1.65;
+  color: #877765;
+  margin: 15px 0;
+}
+.motion-preference-panel .motion-choice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  background: #f7f4ef;
+  color: #655646;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 11px 12px;
+  font-size: 13px;
+  margin: 6px 0;
+  text-align: left;
+}
+.motion-preference-panel .motion-choice[aria-pressed='true'] {
+  background: #27231e;
+  color: #fff;
+}
+.motion-preference-panel .motion-choice:hover {
+  border-color: #b9a38b;
+}
+.motion-preference-panel small {
+  font-size: 10px;
+  color: #9b8a77;
+  display: block;
+  margin-top: 14px;
+  line-height: 1.5;
+}
+.motion-preference button:focus-visible {
+  outline: 2px solid #9d8b75;
+  outline-offset: 3px;
+}
+@media (max-width: 600px) {
+  .motion-preference {
+    left: 12px;
+    bottom: 12px;
+  }
+  .motion-preference-toggle {
+    font-size: 10px !important;
+    padding: 9px 11px;
+  }
+}

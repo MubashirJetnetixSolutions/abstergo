@@ -11,7 +11,7 @@ header.nav,
 .lm-page > header.lm-nav {
   top: 20px;
   background: #ffffffed;
-  border-color: #A9AAAE29;
+  border-color: #a9aaae29;
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
 }
@@ -28,6 +28,43 @@ header.nav,
   height: var(--store-header-height, 86px);
 }
 @media (max-width: 700px) {
-  .lm-page > header.lm-nav { top: 12px; }
-  .store-shell::before { height: var(--store-header-height, 70px); }
+  .lm-page > header.lm-nav {
+    top: 12px;
+  }
+  .store-shell::before {
+    height: var(--store-header-height, 70px);
+  }
+}
+
+/* Recommendation links are rectangular controls, with neutral keyboard focus. */
+.ab-page .store-card-bottom > a {
+  width: auto;
+  min-width: 0;
+  min-height: 40px;
+  height: auto;
+  padding: 11px 13px;
+  border: 1px solid #dedad4;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: #fff;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+.ab-page .store-card-bottom > a > span {
+  font-size: 12px;
+  line-height: 1.5;
+  max-width: none !important;
+}
+.ab-page .store-card-bottom > a:hover {
+  background: #f4f1ed;
+  border-color: #bcb3a8;
+}
+.ab-page .store-card-bottom > a:focus-visible,
+.ab-page .store-inline-link:focus-visible {
+  outline: 1px solid #8c8984;
+  outline-offset: 3px;
 }
