@@ -1,3 +1,4 @@
+import SolutionsHero from './SolutionsHero';
 import Link from '../NavigationLink';
 import {
   ArrowUpRight,
@@ -253,15 +254,7 @@ export function RepairPage() {
 export function SolutionsPage() {
   return (
     <BrandShell>
-      <BrandHero
-        eyebrow="TECHNOLOGY / GUIDANCE / PERFORMANCE"
-        title="What do you want your technology to do?"
-        copy="Start with your ambition. Find technology around the way you work, create, play and grow."
-        image="/loomic/precision-workspace.jpg"
-        alt="An organized everyday workspace"
-      >
-        <BrandLink href="#paths">Find my solution</BrandLink>
-      </BrandHero>
+      <SolutionsHero />
       <section className="ab-section" id="paths">
         <div className="ab-three-grid">
           {solutionPaths.map((p) => (

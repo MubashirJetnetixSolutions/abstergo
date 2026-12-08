@@ -1,0 +1,347 @@
+.section {
+  --orange: #ff7a47;
+  position: relative;
+  isolation: isolate;
+  scroll-margin-top: 120px;
+  padding: 0 0 36px;
+  border-bottom: 1px solid #ffffff26;
+  overflow: hidden;
+}
+.section:before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  right: -10%;
+  top: 8%;
+  width: 50%;
+  height: 80%;
+  background: radial-gradient(ellipse, #a13c1429, transparent 65%);
+  pointer-events: none;
+}
+.watermark {
+  position: absolute;
+  bottom: 38px;
+  left: 1%;
+  font-size: clamp(80px, 12vw, 205px);
+  line-height: 1;
+  font-weight: 650;
+  white-space: nowrap;
+  letter-spacing: -0.06em;
+  color: transparent;
+  -webkit-text-stroke: 1px #ffffff08;
+  pointer-events: none;
+  z-index: -1;
+}
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 48px;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: #8c8b87;
+  line-height: 1.7;
+}
+.top > span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #ff936d;
+}
+.top svg {
+  flex-shrink: 0;
+}
+.main {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 8%;
+  align-items: center;
+  padding-bottom: 58px;
+}
+.copy {
+  min-width: 0;
+}
+.copy h2 {
+  font-size: clamp(44px, 6.4vw, 104px);
+  font-weight: 450;
+  letter-spacing: -0.065em;
+  line-height: 1.04;
+  margin: 0 0 35px;
+  color: #f5f4ef;
+}
+.mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.15em;
+  margin-bottom: -0.1em;
+}
+.mask > span {
+  display: block;
+}
+.copy .orange {
+  color: var(--orange);
+}
+.description {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+.description > svg {
+  color: var(--orange);
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+.description > p {
+  color: #a09c95;
+  font-size: 16px;
+  line-height: 1.9;
+  margin: 0;
+  max-width: 430px;
+}
+.actionArea {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 330px;
+}
+.cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 21px;
+  width: 205px;
+  height: 205px;
+  border-radius: 50%;
+  background: #ff7a47;
+  color: #20160f !important;
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  transition:
+    background 0.3s,
+    box-shadow 0.3s;
+}
+.cta > svg {
+  transition: transform 0.35s;
+}
+.cta > span {
+  font-size: 25px;
+  line-height: 1.2;
+  font-weight: 550;
+  letter-spacing: -0.04em;
+}
+.cta small {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0;
+  margin-top: 9px;
+  color: #63351f;
+}
+.cta:hover {
+  background: #ff946b;
+  box-shadow: 0 0 60px #ff7a4720;
+}
+.cta:hover > svg {
+  transform: translate(5px, -5px);
+}
+.cta:focus-visible,
+.bottom a:focus-visible {
+  outline: 2px solid #ffbc96;
+  outline-offset: 7px;
+}
+.orbit {
+  position: absolute;
+  top: 9px;
+  width: 256px;
+  height: 256px;
+  border: 1px solid #ff8e6038;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.orbit:after {
+  content: '';
+  position: absolute;
+  inset: 13px;
+  border: 1px dashed #ff8e6028;
+  border-radius: inherit;
+}
+.orbit > i {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: #ff9d73;
+  border-radius: 50%;
+  left: 50%;
+  top: -3px;
+  margin-left: -3px;
+}
+.orbit > i:nth-child(2) {
+  top: auto;
+  bottom: -3px;
+}
+.orbit > i:nth-child(3) {
+  top: 50%;
+  left: 0;
+}
+.orbit > i:nth-child(4) {
+  top: 50%;
+  left: 100%;
+}
+.actionNote {
+  font-size: 9px;
+  line-height: 1.7;
+  color: #8c8077;
+  letter-spacing: 0.15em;
+  text-align: center;
+  margin-top: 40px;
+}
+.bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: #807e78;
+  border-top: 1px solid #ffffff13;
+  padding-top: 25px;
+}
+.bottom > span {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.bottom i {
+  display: block;
+  width: 19px;
+  height: 1px;
+  background: var(--orange);
+}
+.bottom > a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #9a9690 !important;
+  flex-wrap: wrap;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.bottom a > span {
+  color: #eee7dc;
+  border-bottom: 1px solid #6e5444;
+}
+.bottom a > svg {
+  color: var(--orange);
+}
+@media (max-width: 1100px) {
+  .main {
+    grid-template-columns: 1fr 240px;
+    gap: 4%;
+  }
+  .copy h2 {
+    font-size: clamp(46px, 6.4vw, 74px);
+  }
+  .cta {
+    width: 180px;
+    height: 180px;
+  }
+  .orbit {
+    width: 225px;
+    height: 225px;
+    top: 28px;
+  }
+  .top {
+    font-size: 9px;
+  }
+  .description > p {
+    font-size: 14px;
+  }
+}
+@media (max-width: 700px) {
+  .top {
+    margin-bottom: 35px;
+  }
+  .top > span:last-child {
+    max-width: 100px;
+    text-align: right;
+    font-size: 8px;
+  }
+  .main {
+    grid-template-columns: 1fr;
+    gap: 26px;
+    padding-bottom: 28px;
+  }
+  .copy h2 {
+    font-size: clamp(40px, 8.3vw, 60px);
+    margin-bottom: 28px;
+  }
+  .description {
+    gap: 12px;
+  }
+  .description > svg {
+    width: 23px;
+  }
+  .description > p {
+    font-size: 14px;
+    line-height: 1.8;
+  }
+  .actionArea {
+    min-height: 235px;
+    align-items: center;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 45px;
+    padding-left: 20px;
+  }
+  .cta {
+    width: 165px;
+    height: 165px;
+    flex-shrink: 0;
+    gap: 14px;
+  }
+  .cta > svg {
+    width: 32px;
+    height: 32px;
+  }
+  .cta > span {
+    font-size: 23px;
+  }
+  .orbit {
+    width: 199px;
+    height: 199px;
+    left: 3px;
+    top: 18px;
+  }
+  .actionNote {
+    text-align: left;
+    margin-top: 0;
+    font-size: 8px;
+  }
+  .watermark {
+    bottom: 100px;
+    font-size: 110px;
+  }
+  .bottom {
+    gap: 18px;
+    align-items: flex-start;
+    flex-direction: column;
+    padding-top: 22px;
+  }
+  .bottom > a {
+    font-size: 11px;
+    gap: 7px;
+  }
+  .section {
+    padding-bottom: 24px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :global(html:not([data-motion='full'])) .section * {
+    transition: none;
+  }
+}

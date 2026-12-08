@@ -1023,7 +1023,7 @@ export default function Home() {
             aria-label="Abstergo × Loomic"
           >
             <span className="loomic-abstergo-logo loomic-letter">
-              <img src="/logo-white.png" alt="Abstergo Technology" loading="lazy" />
+              <img src="/branding/abstergo.svg" alt="Abstergo Technology" loading="lazy" />
             </span>
             <span className="loomic-brand-cross" aria-hidden="true">
               ×

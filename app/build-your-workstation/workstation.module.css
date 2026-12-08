@@ -935,6 +935,8 @@
 .expertVisual img {
   display: block;
   border-radius: 0;
+  object-fit: contain;
+  background: #101112;
 }
 .expertTitle {
   display: flex;

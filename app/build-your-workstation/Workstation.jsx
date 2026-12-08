@@ -489,11 +489,15 @@ export default function Workstation() {
           </form>
         </section>
 
-        <section className={`${styles.section} ${styles.expert}`} data-expert-section>
+        <section
+          className={`${styles.section} ${styles.expert}`}
+          id="expert-guidance"
+          data-expert-section
+        >
           <div className={styles.expertVisual} data-expert-visual>
             <img
-              src="/workstation/pyramid-builder.webp"
-              alt="Abstergo PC Building Solution - Custom workstation engineering"
+              src="/workstation/expert-guidance-gaming-pc.webp"
+              alt="Custom gaming PC with RGB cooling fans and a triple-fan graphics card"
               loading="lazy"
               data-expert-image
             />

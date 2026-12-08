@@ -4,6 +4,9 @@ Readable JavaScript source for the current Abstergo website. The page structure,
 styles, images, text, animations, product filters, pagination, and interactions
 are preserved. This export includes both product collections, sample USD prices,
 blog pages, the workstation builder, and the full-animation preference control.
+This package includes the latest published changes as of December 8, 2026:
+the interactive Solutions hero, straight laptop/platform display, animated
+closing call to action, replacement workstation image, and the supplied SVG logo.
 Buy now opens Contact. Cart and checkout URLs redirect to Contact.
 
 ## Start locally
@@ -44,6 +47,9 @@ keep its Git history and any deployment secrets outside the source files.
 | app/build-your-workstation/                  | Workstation hero and interactive PC builder                |
 | app/xperience/                               | Abstergo Xperience page                                    |
 | app/blog/                                    | Blog index and individual article routes                   |
+| components/brand/SolutionsHero.jsx           | Interactive Work / Create / Play / Business hero           |
+| components/brand/ClosingCTA.jsx              | Animated closing section and advisor CTA                   |
+| public/branding/abstergo.svg                 | Supplied vector logo used in the homepage Loomic section   |
 | components/SiteHeader.jsx                    | Shared navigation                                          |
 | components/ProductsExperience.jsx            | Abstergo/Loomic tabs, filtering, pagination, product cards |
 | components/Commerce.jsx                      | Laptop detail pages and related products                   |
@@ -61,6 +67,13 @@ Prices are stable sample values from $499 to $4,999. Each record has numeric
 `price` and `currency` fields; cards and detail pages use that same record.
 Replace these records with your backend's product data when integrating the
 admin panel. No product administration backend is supplied by this export.
+
+## Source cleanup
+
+The runtime JavaScript and JSX were checked against the published source using
+syntax-tree comparison, including rendered JSX whitespace. CSS rule order,
+selectors and values are preserved. Original assets are copied without
+recompression. Only source formatting and project packaging are changed.
 
 ## Formatting and checks
 

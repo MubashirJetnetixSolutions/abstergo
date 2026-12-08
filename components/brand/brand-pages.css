@@ -828,3 +828,17 @@
     width: 110px;
   }
 }
+
+/* Keep the solutions question readable as each word animates. */
+.ab-solutions-hero .ab-title {
+  max-width: 16ch;
+  font-size: clamp(44px, 4.7vw, 76px);
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.ab-solutions-hero .ab-hero-copy > p {
+  max-width: 43ch;
+  margin-top: 26px;
+  line-height: 1.8;
+}

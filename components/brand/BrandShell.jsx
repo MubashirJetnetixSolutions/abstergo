@@ -1,10 +1,11 @@
 'use client';
 import SiteHeader from '../SiteHeader';
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import Link from '../NavigationLink';
 import { ArrowUpRight, Menu, X, ArrowUp } from 'lucide-react';
 import BrandMotion from './BrandMotion';
+import ClosingCTA from './ClosingCTA';
 import './brand-pages.css';
 export function BrandTitle({ children, as: Tag = 'h1', className = '' }) {
   return (
@@ -12,9 +13,12 @@ export function BrandTitle({ children, as: Tag = 'h1', className = '' }) {
       {String(children)
         .split(' ')
         .map((word, i) => (
-          <span className="ab-word-mask" key={i}>
-            <span className="ab-word">{word}</span>{' '}
-          </span>
+          <Fragment key={i}>
+            {i > 0 && ' '}
+            <span className="ab-word-mask">
+              <span className="ab-word">{word}</span>
+            </span>
+          </Fragment>
         ))}
     </Tag>
   );
@@ -27,9 +31,18 @@ export function BrandLink({ href, children, light = false }) {
     </Link>
   );
 }
-export function BrandHero({ eyebrow, title, copy, image, alt, children, dark = false }) {
+export function BrandHero({
+  eyebrow,
+  title,
+  copy,
+  image,
+  alt,
+  children,
+  dark = false,
+  className = '',
+}) {
   return (
-    <section className={'ab-hero' + (dark ? ' ab-dark' : '')}>
+    <section className={'ab-hero' + (dark ? ' ab-dark' : '') + ' ' + className}>
       <div className="ab-hero-pattern" aria-hidden="true" />
       <div className="ab-hero-copy">
         <span className="ab-eyebrow" data-reveal>
@@ -62,13 +75,7 @@ export default function BrandShell({ children, loomic = false }) {
       <SiteHeader />
       <main>{children}</main>
       <footer className="ab-footer">
-        <span className="ab-eyebrow" data-reveal>
-          YOUR NEXT STEP
-        </span>
-        <BrandTitle as="h2">Let’s find the right solution.</BrandTitle>
-        <BrandLink href="/contact" light>
-          Ask an Abstergo Advisor
-        </BrandLink>
+        <ClosingCTA />
         <div className="ab-footer-grid">
           <div>
             <img src="/logo-white.png" alt="Abstergo Technology" />

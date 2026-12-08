@@ -1,21 +1,31 @@
-Abstergo product-review update
+Abstergo — latest clean source, December 8, 2026
 
-npm run build (Next.js production / Turbopack): passed, 56 generated pages.
-npm test: 22 passed, 0 failed.
-npm run format:check: passed.
-Dependencies are unchanged from the previous clean export, whose fresh npm ci passed.
+Published source: 07c4fa6853d070e083a0d43de0a8412f4a73b534
 
-Reviews are present on both Abstergo and Loomic detail pages.
-Includes ratings, average and distribution, rating filters, sorting, pagination,
-forms, writer edits, owner approval, purchase verification and private media.
-Without backend configuration, explicitly labeled sample feedback and a browser-local
-demo form appear. They are not real or shared customer reviews.
-With Supabase configured, only live database feedback appears.
+Checks passed:
+- Fresh npm ci --include=dev with the included package-lock.json.
+- npm run build: standard Next.js / Turbopack production build, 56 generated pages.
+- npm test: 22 tests passed, 0 failed.
+- npm run format:check: passed.
+- Runtime JavaScript/JSX syntax trees match the published source after formatting,
+  including rendered JSX whitespace.
+- All 36 CSS files preserve normalized output and rule order.
+- All 200 public assets are byte-for-byte identical to the published source assets.
+- No file exceeds GitHub's 100 MiB per-file limit.
 
-Real Supabase credentials were not available for end-to-end service verification.
-Backend HTTP contracts and visibility rules were tested with mocked responses.
-Browser QA was unavailable: the managed launcher supplied a flag unsupported by Next.js.
-See REVIEW-SETUP.md for deployment configuration and review migration.
+Latest visual updates included:
+- Redesigned Solutions hero with interactive purpose selectors.
+- Straight laptop and platform, including animations.
+- Creative closing CTA and scroll animations.
+- Supplied custom PC image in the workstation Expert guidance section.
+- Supplied Abstergo SVG logo in the homepage Loomic section.
+- Product reviews for Abstergo and Loomic, with clearly labeled demo preview.
 
-The rest of the site's appearance, source formatting, assets, and Buy now flow are preserved.
-This downloadable update has not changed the hosted website.
+No frontend redesign or behavior change was made for this source cleanup.
+The live website was not changed by this export.
+Source-only archive: no node_modules, build output, Git history, or real secrets.
+
+Follow README.md for GitHub and Vercel deployment.
+Follow REVIEW-SETUP.md to connect shared live customer reviews using Supabase.
+Reviews use labeled browser-only examples until a real backend is configured.
+Live backend service verification requires real Supabase credentials.
