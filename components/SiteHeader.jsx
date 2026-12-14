@@ -5,14 +5,14 @@ import { usePathname } from 'next/navigation';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
 import styles from './SiteHeader.module.css';
 const links = [
-  ['/', 'Home'],
-  ['/about', 'About'],
-  ['/business', 'Business'],
-  ['/loomic', 'Loomic'],
-  ['/xperience', 'Abstergo Xperience'],
-  ['/products', 'Products'],
-  ['/blog', 'Blog'],
-  ['/contact', 'Contact'],
+  ['/', 'HOME'],
+  ['/loomic', 'LOOMIC'],
+  ['/products', 'PRODUCTS'],
+  ['/business', 'BUSINESS'],
+  ['/xperience', 'ABSTERGO XPERIENCE'],
+  ['/blog', 'BLOG'],
+  ['/about', 'ABOUT'],
+  ['/contact', 'CONTACT'],
 ];
 export default function SiteHeader() {
   const path = usePathname(),

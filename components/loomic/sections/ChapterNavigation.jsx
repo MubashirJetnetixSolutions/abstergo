@@ -7,7 +7,7 @@ export default function ChapterNavigation() {
         ["mobile-power", "Voltis Power Ultra"],
         ["voltis", "Voltis Power Pro"],
         ["precision-pro", "Precision Pro"],
-        ["pulse-m", "Pulse M"],
+        ["pulse-m", "Loomic Pulse Pro"],
         ["speaker-501", "501 Pro"],
         ["charging", "Charging"],
         ["comfort", "Comfort"],

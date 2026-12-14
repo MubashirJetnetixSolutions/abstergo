@@ -48,7 +48,7 @@ const products = [
     -12,
     28,
   ],
-  ['PULSE M', 'Hear what matters.', 'pulse-m-3.webp', 'pulse-m', -28, -27, 12, 18],
+  ['LOOMIC PULSE PRO', 'Hear what matters.', 'pulse-m-3.webp', 'pulse-m', -28, -27, 12, 18],
   ['VOLTIS CABLE', 'Power without interruption.', 'cable-black-coil.webp', 'power', 22, 34, -9, 18],
 ];
 const clamp = (v) => Math.min(1, Math.max(0, v));
