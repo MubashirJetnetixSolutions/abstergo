@@ -869,7 +869,7 @@ export default function LoomicExperience() {
             </section>
             <section className="lm-charger-65">
                 <div className="lm-reveal">
-                    <span className="lm-kicker">VOLTIS / 65W CHARGING</span>
+                    <span className="lm-kicker">GanVoltis 65W</span>
                     <h2>
                         A daily essential.
                         <br />

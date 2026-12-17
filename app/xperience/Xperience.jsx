@@ -165,8 +165,6 @@ export default function Xperience() {
           })
           .to(select('[data-x-scene]'), { yPercent: 18, scale: 1.14 }, 0)
           .to(select('[data-x-foreground]'), { y: -32 }, 0)
-          .to(select('[data-x-mark]'), { rotation: 0, scale: 1.22, opacity: 0.44 }, 0)
-          .to(select('[data-x-verb]'), { color: '#ff916d', stagger: 0.17, duration: 0.22 }, 0.2)
           .to(select('[data-x-accent]'), { '--x-sweep': '0%', duration: 0.47 }, 0)
           .to(select('[data-x-scroll-fill]'), { scaleX: 1 }, 0);
         select('[data-x-line], [data-x-reveal]').forEach((element) => {
@@ -212,15 +210,9 @@ export default function Xperience() {
             >
               <source src="/videos/xperience-loop.mp4" type="video/mp4" />
             </video>
-            <div className={styles.grid} />
-            <div className={styles.ring} />
-            <img className={styles.mark} src="/xperience/mark.svg" alt="" data-x-mark />
           </div>
           <div className={styles.heroLayout}>
             <div className={styles.heroCopy} data-x-foreground>
-              <p className={styles.kicker} data-x-intro>
-                <i /> Abstergo Technology presents
-              </p>
               <h1>
                 <img
                   data-x-wordmark
@@ -241,18 +233,11 @@ export default function Xperience() {
                   </span>
                 </span>
               </p>
-              <p className={styles.tagline} data-x-intro>
-                <span data-x-verb>Discover.</span> <span data-x-verb>Experience.</span>{' '}
-                <span data-x-verb>Go Beyond.</span>
-              </p>
-              <div className={styles.actions} data-x-intro>
+              {/* <div className={styles.actions} data-x-intro>
                 <a className={styles.button} href="#philosophy">
                   Explore the Experience <ArrowDown size={17} />
                 </a>
-                <a className={styles.outline} href="#worlds">
-                  Discover Our Worlds <ArrowUpRight size={17} />
-                </a>
-              </div>
+              </div> */}
             </div>
           </div>
           <a href="#philosophy" className={styles.scroll} aria-label="Scroll to the philosophy">

@@ -46,14 +46,14 @@
   opacity: 0.82;
 }
 .heroVideo {
-  object-position: 50% 40%;
-  opacity: 0.75;
+  object-position: 50% 42%;
+  opacity: 0.9;
 }
 .scene::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(0deg, #0c0c0d 0%, #0b0909b0 26%, #0b09099e 68%, #0c0c0dbd 100%);
+  background: linear-gradient(180deg, rgba(12, 12, 13, 0.42) 0%, rgba(12, 12, 13, 0.25) 45%, rgba(12, 12, 13, 0.85) 100%);
 }
 .grid {
   position: absolute;
@@ -933,7 +933,7 @@
 }
 .hero h1 img {
   display: block;
-  width: min(82%, 420px);
+  width: min(82%, 700px);
   margin: auto;
 }
 .hero .signature {
